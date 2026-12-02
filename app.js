@@ -9,18 +9,53 @@ import { museumLabel } from './logic.js';
 // TODO 2 : dans le résumé, écrivez « 34 musées » avec MUSEUMS.length et textContent.
 // TODO 3 : pour chaque musée (for...of), créez un <li>, mettez-y museumLabel(museum)
 //          avec textContent, puis ajoutez-le à la liste (append).
-// Le résumé de la page
+//QuerySelector sur tout les éléments du HTML
+
+
 const summary = document.querySelector('#resume');
-// La liste de la page, vide pour l'instant
 const list = document.querySelector('#liste');
-// Le nombre de musées, dans le résumé
-summary.textContent = `${MUSEUMS.length} musées`;
-// for...of : un <li> par musée
-for (const museum of MUSEUMS) {
-  // Un nouveau <li>
-  const item = document.createElement('li');
-  // Son texte vient de la logique : museumLabel
-  item.textContent = museumLabel(museum);
-  // Ajouté à la fin de la liste
-  list.append(item);
+const form = document.querySelector('#recherche')
+
+
+//Ajout d'un écouteur d'évenement : Si on clique sur le boutton
+
+
+form.addEventListener('click', (event) => {
+
+
+    //Ne reset pas la page
+
+
+    event.preventDefault();
+
+
+    //déclarer la fonction showList(museums) qui à pour entrée 
+function showList(museums){
+
+
+    //Un timeout pour vider avant la liste
+setTimeout(() => {
+
+
+    //Au bout de 2 secondes la le nombre de recherches ainsi que la liste apparaissent
+     summary.textContent = `${MUSEUMS.length} musées`
+
+
+    //Une boucle qui lis tout les objets
+for(const museum of museums){
+    //Création d'une liste
+    const item = document.createElement('li');
+    //Son texte est la logique : museumLabel
+    item.textContent = museumLabel(museum);
+    //Ajouter à la liste
+    list.append(item);
 }
+//Le timeout ci-dessous de 2000 correspond à 2 secondes
+}, 2000);
+//Fait en priorité, remet vide la liste n'étant pas dans le timeout est fait instantanément
+    list.textContent = "";
+}
+//Renvoie la fonction une fois executée avec comme entrée MUSEUMS : La liste des musées de Bretagne
+return showList(MUSEUMS)
+}
+)
