@@ -16,28 +16,20 @@ const summary = document.querySelector('#resume');
 const list = document.querySelector('#liste');
 const form = document.querySelector('#recherche')
 
-
 //Ajout d'un écouteur d'évenement : Si on clique sur le boutton
-
-
 form.addEventListener('click', (event) => {
-
 
     //Ne reset pas la page
 
-
     event.preventDefault();
-
 
     //déclarer la fonction showList(museums) qui à pour entrée 
 function showList(museums){
 
-
     //Un timeout pour vider avant la liste
 setTimeout(() => {
 
-
-    //Au bout de 2 secondes la le nombre de recherches ainsi que la liste apparaissent
+    //Au bout de 2 secondes +le nombre de recherches ainsi que la liste apparaissent
      summary.textContent = `${MUSEUMS.length} musées`
 
 
