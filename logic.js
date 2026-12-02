@@ -14,8 +14,19 @@ export function museumLabel({ Nom_officiel: name, Ville: city }) {
 // OU la ville contient query, sans tenir compte des majuscules ni des espaces autour.
 // Une recherche vide ('' ou '   ') renvoie une copie de tous les musées.
 export function searchMuseums(museums, query) {
-  // TODO: replace the line below with your code.
-  return [];
+  
+  const clearQuery = query.trim().toLowerCase();
+
+
+  if (clearQuery === '') {
+    return [...museums];
+  }
+
+
+  return museums.filter(({Nom_officiel: name, Ville: city}) =>
+    name.toLowerCase().includes(clearQuery) ||
+    city.toLowerCase().includes(clearQuery)
+  );
 }
 
 // US-3 — findMuseum(museums, id) renvoie le musée dont l'Identifiant vaut id, ou undefined.
@@ -29,4 +40,5 @@ export function findMuseum(museums, id) {
 export function countByDepartment(museums) {
   // TODO: replace the line below with your code.
   return {};
+  
 }
