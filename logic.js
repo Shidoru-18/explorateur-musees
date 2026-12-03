@@ -4,7 +4,9 @@
 
 // US-1 — museumLabel(museum) renvoie « nom - ville » : 'musée de Dinan - Dinan'.
 // Le tiret est le signe moins du clavier (-), entouré de deux espaces.
+
 export function museumLabel({ Nom_officiel: name, Ville: city }) {
+
   // Le nom, un tiret, la ville
   return `${name} - ${city}`;
   }
@@ -15,15 +17,18 @@ export function museumLabel({ Nom_officiel: name, Ville: city }) {
 // Une recherche vide ('' ou '   ') renvoie une copie de tous les musées.
 export function searchMuseums(museums, query) {
   
+  // La recherche qui a les espaces de chaque bout supprimés avec .trim() mis en minuscules avec .ToLowerCase()
   const clearQuery = query.trim().toLowerCase();
 
-
+  // Si la recherche est vide, renvoie toute la liste 
   if (clearQuery === '') {
+    // [...Museums] renvoie tous les musés dans un tableau 
     return [...museums];
   }
-
+// ensuite on renvoie un filtre avec une décomposition (Nom_Officiel à name et ville à City) puis dans la fonction fléchée
 
   return museums.filter(({Nom_officiel: name, Ville: city}) =>
+    //name en minuscules avec .tolowerCase() inclus avec .includes la recherche clearquery ou city en minuscules avec .toLowerCase() qui inclus la recherche avec .includes clearquery
     name.toLowerCase().includes(clearQuery) ||
     city.toLowerCase().includes(clearQuery)
   );
@@ -31,10 +36,11 @@ export function searchMuseums(museums, query) {
 
 // US-3 — findMuseum(museums, id) renvoie le musée dont l'Identifiant vaut id, ou undefined.
 export function findMuseum(museums, id) {
-  
-  return museums.find((museum) => museum.Identifiant === id);
-}
+  // TODO: replace the line below with your code.
 
+//On find le musée avec un identifiant (id du musée) === id recherché
+return museums.find((museum) => museum.Identifiant === id);
+}
 
 
 // Palier 3 — countByDepartment(museums) renvoie un objet : le nombre de musées par département.
@@ -43,4 +49,35 @@ export function countByDepartment(museums) {
   // TODO: replace the line below with your code.
   return {};
   
+}
+
+
+// T1 : Compteur de musée, quand tu fais la recherche et que les musées correspondants doivent s'afficher
+// Affiche aussi le nombre de musées trouvés
+
+
+// T1 : le compteur, par exemple '12 musées sur 34' (affiche le nombre du musées sur le nombre de musées totaux)
+export function resultSummary(shownCount, totalCount) {
+
+
+  // Aucun musée : le message de US-2 (Si aucun musées)
+  if (shownCount === 0) {
+
+
+    // return renvoie le texte et arrete la fonction
+    return 'Aucun musée ne correspond.';
+  }
+
+
+  // Un seul musée : Si le nombre est strictement égal à 1;
+  if (shownCount === 1) {
+
+
+    // Gabarit de texte : 1 musée sur le total se place dans le texte
+    return `1 musée sur ${totalCount}`;
+  }
+
+
+  // Plusieurs musées : le pluriel
+  return `${shownCount} musées sur ${totalCount}`;
 }
