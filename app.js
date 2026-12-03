@@ -1,9 +1,13 @@
 // Project #1 — the display: it reads and writes the page. Checked in the browser, not by the tests.
 // The two import lines are already written: they bring the data and the functions of logic.js
 // (modules are explained in week 10). Open the page with Live Preview, never with a double click.
+
+// on import les musés
+
 import { MUSEUMS } from './data/musees-bretagne.js';
 import { museumLabel } from './logic.js';
 import { searchMuseums } from './logic.js'
+
 console.log(searchMuseums)
 
 
@@ -26,17 +30,6 @@ console.log(summary)
 const list = document.querySelector('#liste');
 const form = document.querySelector('#recherche');
 const field = document.querySelector('#champ-recherche')
-
-
-
-
-//Ajout d'un écouteur d'évenement : Si on clique sur le boutton
-
-
-// 1- On écris dans la barre de recherche
-// Dans la fonction de searchMuseums compare les caractères avec ce que l'on tape et renvoie la liste complète si vide sinon ce qui correspond à la recherche
-// 2 - On séléction la barre de recherche avec field = document.querySelector
-// 3 - comprarer la recherche avec la function 
 
 
 
