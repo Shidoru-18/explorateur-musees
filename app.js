@@ -1,13 +1,9 @@
 // Project #1 — the display: it reads and writes the page. Checked in the browser, not by the tests.
 // The two import lines are already written: they bring the data and the functions of logic.js
 // (modules are explained in week 10). Open the page with Live Preview, never with a double click.
-
-// on import les musés
-
 import { MUSEUMS } from './data/musees-bretagne.js';
 import { museumLabel } from './logic.js';
 import { searchMuseums } from './logic.js'
-
 console.log(searchMuseums)
 
 
@@ -30,19 +26,22 @@ console.log(summary)
 const list = document.querySelector('#liste');
 const form = document.querySelector('#recherche');
 const field = document.querySelector('#champ-recherche')
+const error = document.querySelector('#erreur-recherche')
 
 
 
 
-// form avec un écouteur d'evenement et écoute submit puis déclare event pur la ligne suivante
-form.addEventListener('submit', (event) => {
+//Ajout d'un écouteur d'évenement : Si on clique sur le boutton
 
 
-    //event est repris et ne rafraichis pas la page
-    event.preventDefault();
+// 1- On écris dans la barre de recherche
+// Dans la fonction de searchMuseums compare les caractères avec ce que l'on tape et renvoie la liste complète si vide sinon ce qui correspond à la recherche
+// 2 - On séléction la barre de recherche avec field = document.querySelector
+// 3 - comprarer la recherche avec la function 
 
 
-    //Un timeout pour vider avant la liste
+function showLIst(MUSEUMS) {
+        //Un timeout pour vider avant la liste
 setTimeout(() => {
 
 
@@ -67,4 +66,41 @@ for(const museum of entree){
 //Fait en priorité, remet vide la liste n'étant pas dans le timeout est fait instantanément
     list.textContent = "";
 }
+
+
+
+
+// form avec un écouteur d'evenement et écoute submit puis déclare event pur la ligne suivante
+form.addEventListener('submit', (event) => {
+
+
+    //event est repris et ne rafraichis pas la page
+    event.preventDefault();
+
+
+    showLIst(MUSEUMS)
+
+
+}
 )
+
+
+
+
+// t2-boutton qui efface la recherche
+
+
+const clearButton = document.querySelector('#effacer');
+
+
+// Au clic efface ce qui est dans la recherche
+
+
+clearButton.addEventListener('click', () => {
+    // Le champs de recherche est vidé
+    field.value = "";
+    //Le message d'erreur est vidé
+    error.textContent = "";
+    // La liste complète
+    showLIst(MUSEUMS)
+})
