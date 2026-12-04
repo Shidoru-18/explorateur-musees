@@ -89,7 +89,6 @@ form.addEventListener('submit', (event) => {
 
 // t2-boutton qui efface la recherche
 
-
 const clearButton = document.querySelector('#effacer');
 
 
