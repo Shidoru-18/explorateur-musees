@@ -4,7 +4,9 @@
 
 // US-1 — museumLabel(museum) renvoie « nom - ville » : 'musée de Dinan - Dinan'.
 // Le tiret est le signe moins du clavier (-), entouré de deux espaces.
+
 export function museumLabel({ Nom_officiel: name, Ville: city }) {
+
   // Le nom, un tiret, la ville
   return `${name} - ${city}`;
   }
@@ -15,15 +17,18 @@ export function museumLabel({ Nom_officiel: name, Ville: city }) {
 // Une recherche vide ('' ou '   ') renvoie une copie de tous les musées.
 export function searchMuseums(museums, query) {
   
+  // La recherche qui a les espaces de chaque bout supprimés avec .trim() mis en minuscules avec .ToLowerCase()
   const clearQuery = query.trim().toLowerCase();
 
-
+  // Si la recherche est vide, renvoie toute la liste 
   if (clearQuery === '') {
+    // [...Museums] renvoie tous les musés dans un tableau 
     return [...museums];
   }
-
+// ensuite on renvoie un filtre avec une décomposition (Nom_Officiel à name et ville à City) puis dans la fonction fléchée
 
   return museums.filter(({Nom_officiel: name, Ville: city}) =>
+    //name en minuscules avec .tolowerCase() inclus avec .includes la recherche clearquery ou city en minuscules avec .toLowerCase() qui inclus la recherche avec .includes clearquery
     name.toLowerCase().includes(clearQuery) ||
     city.toLowerCase().includes(clearQuery)
   );
@@ -31,10 +36,11 @@ export function searchMuseums(museums, query) {
 
 // US-3 — findMuseum(museums, id) renvoie le musée dont l'Identifiant vaut id, ou undefined.
 export function findMuseum(museums, id) {
-  
-  return museums.find((museum) => museum.Identifiant === id);
-}
+  // TODO: replace the line below with your code.
 
+//On find le musée avec un identifiant (id du musée) === id recherché
+return museums.find((museum) => museum.Identifiant === id);
+}
 
 
 // Palier 3 — countByDepartment(museums) renvoie un objet : le nombre de musées par département.
