@@ -5,7 +5,8 @@ import { MUSEUMS } from './data/musees-bretagne.js';
 import { museumLabel } from './logic.js';
 import { searchMuseums } from './logic.js'
 console.log(searchMuseums)
-
+import { resultSummary } from './logic.js'
+import { buildMuseumsUrl } from 
 
 // US-1 — la liste (live coding du jeudi) :
 // TODO 1 : sélectionnez le résumé (#resume) et la liste (#liste).
