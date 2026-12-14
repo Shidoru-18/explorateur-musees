@@ -6,7 +6,8 @@
 
 <!-- One or two sentences: what a visitor can do with this page. -->
 with this page a visitor can see the list of all the museums in the Brittany region off Françe
-
+search the museums per city or per names
+the datas come from the french government API
 ## Data source and licence
 
 Museums of France, "Répertoire des Musées de France : base Muséofile", French Ministry of Culture,
