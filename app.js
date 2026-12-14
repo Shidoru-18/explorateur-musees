@@ -2,8 +2,8 @@
 // The two import lines are already written: they bring the data and the functions of logic.js
 // (modules are explained in week 10). Open the page with Live Preview, never with a double click.
 import { museumLabel } from './logic.js';
-import { searchmuseums } from './logic.js'
-console.log(searchmuseums)
+import { searchMuseums } from './logic.js'
+console.log(searchMuseums)
 import { resultSummary } from './logic.js'
 // api.js construit l'adresse de la requête
 import { buildMuseumsUrl } from './api.js';
@@ -51,7 +51,7 @@ function showList(museums) {
 setTimeout(() => {
 
 
-    const entree = searchmuseums(museums, field.value);
+    const entree = searchMuseums(museums, field.value);
 
 
     //Au bout de 0 secondes la le nombre de recherches ainsi que la liste apparaissent
@@ -104,14 +104,28 @@ clearButton.addEventListener('click', () => {
 // Le paragraphe qui dit où en est le chargement
 const stateBox = document.querySelector('#etat');
 async function start() {
-    // L'état chargement : le visiteur sait que ça arrive
+    try{
+        // L'état chargement : le visiteur sait que ça arrive
   stateBox.textContent = 'Chargement des musées...';
         // await : on attend les musées, sans bloquer la page
-  museums = await loadMuseums(buildMuseumsUrl());
+    const museum = await loadMuseums(buildMuseumsUrl());
+  if (museum === null) {
+      // Un message clair pour le visiteur
+      stateBox.textContent = 'Serveur en panne. Réessayez plus tard.';
+      // return : on s'arrête ici
+      return;
+    }
+    // On garde les musées reçus
+    museums = museum;
   // L'état succès : le message disparaît
   stateBox.hidden = true;
   // La liste, avec les musées reçus
   showList(museums);
-  
+    }catch(error){
+        // Pour le développeur : la cause, dans la console
+    console.error(error);
+    // Pas de réponse : un message clair
+    stateBox.textContent = 'Pas de connexion. Rechargez la page.';
+    }
 }
 start()
