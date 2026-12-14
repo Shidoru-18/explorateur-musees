@@ -1,20 +1,12 @@
 # Brittany museums explorer
 
 <!-- Write this README in English. Keep it short and up to date. -->
-<<<<<<< HEAD
 
 ## What it does
 
 <!-- One or two sentences: what a visitor can do with this page. -->
 with this page a visitor can see the list of all the museums in the Brittany region off Françe
 
-=======
- shows all 34 museums and there departements in a list
-## What it does
-
-<!-- One or two sentences: what a visitor can do with this page. -->
- you can see all museums and there location
->>>>>>> db4a48d8be465649b7a44a0835baa8c3f489c14a
 ## Data source and licence
 
 Museums of France, "Répertoire des Musées de France : base Muséofile", French Ministry of Culture,
