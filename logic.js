@@ -73,3 +73,5 @@ export function resultSummary(shownCount, totalCount) {
 }
 
 // us-4: cherche l'API
+
+
