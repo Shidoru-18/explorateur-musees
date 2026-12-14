@@ -2,7 +2,8 @@
 // The two import lines are already written: they bring the data and the functions of logic.js
 // (modules are explained in week 10). Open the page with Live Preview, never with a double click.
 import { museumLabel } from './logic.js';
-import { searchMuseums } from './logic.js';
+import { searchMuseums } from './logic.js'
+console.log(searchMuseums)
 import { resultSummary } from './logic.js'
 // api.js construit l'adresse de la requête
 import { buildMuseumsUrl } from './api.js';
@@ -41,7 +42,7 @@ const error = document.querySelector('#erreur-recherche')
 
 
 // 1- On écris dans la barre de recherche
-// Dans la fonction de searchMuseums, compare les caractères saisis et renvoie les musées correspondants.
+// Dans la fonction de searchmuseums compare les caractères avec ce que l'on tape et renvoie la liste complète si vide sinon ce qui correspond à la recherche
 // 2 - On séléction la barre de recherche avec field = document.querySelector
 // 3 - comprarer la recherche avec la function 
 
@@ -103,14 +104,28 @@ clearButton.addEventListener('click', () => {
 // Le paragraphe qui dit où en est le chargement
 const stateBox = document.querySelector('#etat');
 async function start() {
-    // L'état chargement : le visiteur sait que ça arrive
+    try{
+        // L'état chargement : le visiteur sait que ça arrive
   stateBox.textContent = 'Chargement des musées...';
         // await : on attend les musées, sans bloquer la page
-  museums = await loadMuseums(buildMuseumsUrl());
+    const museum = await loadMuseums(buildMuseumsUrl());
+  if (museum === null) {
+      // Un message clair pour le visiteur
+      stateBox.textContent = 'Serveur en panne. Réessayez plus tard.';
+      // return : on s'arrête ici
+      return;
+    }
+    // On garde les musées reçus
+    museums = museum;
   // L'état succès : le message disparaît
   stateBox.hidden = true;
   // La liste, avec les musées reçus
   showList(museums);
-  
+    }catch(error){
+        // Pour le développeur : la cause, dans la console
+    console.error(error);
+    // Pas de réponse : un message clair
+    stateBox.textContent = 'Pas de connexion. Rechargez la page.';
+    }
 }
 start()
