@@ -78,7 +78,17 @@ input:focus-visible {
   color: var(--couleur-erreur);
   font-weight: 700;
 }
-
+/* L'état du chargement : un message bien visible */
+.etat {
+  /* De l'espace autour du texte */
+  padding: var(--espace-2);
+  /* En gras */
+  font-weight: 700;
+  /* Un fond gris clair */
+  background: var(--couleur-surface);
+  /* Un trait bleu à gauche */
+  border-left: 4px solid var(--couleur-accent);
+}
 .resume {
   font-weight: 700;
 }
