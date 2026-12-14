@@ -1,6 +1,5 @@
 # Brittany museums explorer
 
-<!-- Write this README in English. Keep it short and up to date. -->
 
 ## What it does
 
@@ -15,7 +14,7 @@ https://www.data.gouv.fr/datasets/musees-de-france-base-museofile
 
 ## How to run it
 
-Open the folder in VS Code, then open `index.html` with Live Preview.
+https://shidoru-18.github.io/explorateur-musees/
 
 ## Tests
 
@@ -23,4 +22,4 @@ Open the folder in VS Code, then open `index.html` with Live Preview.
 
 ## AI usage
 
-<!-- Tools used and what for, or "none". -->
+"none"
