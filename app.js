@@ -2,8 +2,7 @@
 // The two import lines are already written: they bring the data and the functions of logic.js
 // (modules are explained in week 10). Open the page with Live Preview, never with a double click.
 import { museumLabel } from './logic.js';
-import { searchmuseums } from './logic.js'
-console.log(searchmuseums)
+import { searchMuseums } from './logic.js';
 import { resultSummary } from './logic.js'
 // api.js construit l'adresse de la requête
 import { buildMuseumsUrl } from './api.js';
@@ -42,7 +41,7 @@ const error = document.querySelector('#erreur-recherche')
 
 
 // 1- On écris dans la barre de recherche
-// Dans la fonction de searchmuseums compare les caractères avec ce que l'on tape et renvoie la liste complète si vide sinon ce qui correspond à la recherche
+// Dans la fonction de searchMuseums, compare les caractères saisis et renvoie les musées correspondants.
 // 2 - On séléction la barre de recherche avec field = document.querySelector
 // 3 - comprarer la recherche avec la function 
 
@@ -51,7 +50,7 @@ function showList(museums) {
 setTimeout(() => {
 
 
-    const entree = searchmuseums(museums, field.value);
+    const entree = searchMuseums(museums, field.value);
 
 
     //Au bout de 0 secondes la le nombre de recherches ainsi que la liste apparaissent
