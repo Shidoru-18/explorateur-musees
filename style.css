@@ -78,6 +78,7 @@ input:focus-visible {
   color: var(--couleur-erreur);
   font-weight: 700;
 }
+<<<<<<< HEAD
 /* L'état du chargement : un message bien visible */
 .etat {
   /* De l'espace autour du texte */
@@ -89,6 +90,9 @@ input:focus-visible {
   /* Un trait bleu à gauche */
   border-left: 4px solid var(--couleur-accent);
 }
+=======
+
+>>>>>>> db4a48d8be465649b7a44a0835baa8c3f489c14a
 .resume {
   font-weight: 700;
 }
@@ -120,4 +124,8 @@ input:focus-visible {
 
 .pied {
   font-size: 0.9rem;
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> db4a48d8be465649b7a44a0835baa8c3f489c14a
