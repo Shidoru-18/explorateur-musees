@@ -69,10 +69,14 @@ showSummary()
 for(const museum of entree){
     //Création d'une liste
     const item = document.createElement('li');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = museumLabel(museum);
     //Son texte est la logique : museumLabel
     item.textContent = museumLabel(museum);
     //Ajouter à la liste
-    list.append(item);
+    
+    list.append(button)
 }
 //Le timeout ci-dessous de 0 correspond à 0 secondes
 }, 0);
