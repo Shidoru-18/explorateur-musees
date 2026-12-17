@@ -9,11 +9,13 @@ import { resultSummary } from './logic.js'
 import { buildMuseumsUrl } from './api.js';
 // loading.js demande les musées à cette adresse
 import { loadMuseums } from './loading.js';
-
+// favorites.js relit les favoris enregistrés (US-7)
+import { FAVORITES_KEY, readFavorites } from './favorites.js';
 
 // Le tableau des musées : vide avant la réponse
 let museums = [];
-
+// US-7 : au chargement, les favoris enregistrés
+let favorites = readFavorites(localStorage.getItem(FAVORITES_KEY));
 // US-1 — la liste (live coding du jeudi) :
 // TODO 1 : sélectionnez le résumé (#resume) et la liste (#liste).
 // TODO 2 : dans le résumé, écrivez « 34 musées » avec museums.length et textContent.
@@ -56,7 +58,12 @@ setTimeout(() => {
 
     //Au bout de 0 secondes la le nombre de recherches ainsi que la liste apparaissent
      summary.textContent = resultSummary(entree.length, museums.length);
-
+    // Already written: the number of favourites and their identifiers.
+function showSummary() {
+  summary.textContent = `${favorites.length} favori(s) : ${favorites.join(', ')}`;
+  
+}
+showSummary()
 
     //Une boucle qui lis tout les objets
 for(const museum of entree){
@@ -100,6 +107,7 @@ clearButton.addEventListener('click', () => {
     // La liste complète
     showList(museums)
 })
+
 // async : cette fonction attend la réponse de l'API
 // Le paragraphe qui dit où en est le chargement
 const stateBox = document.querySelector('#etat');
