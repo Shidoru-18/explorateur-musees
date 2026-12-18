@@ -72,4 +72,15 @@ export function resultSummary(shownCount, totalCount) {
   return `${shownCount} musées sur ${totalCount}`;
 }
 
-// us-4: cherche l'API
+export function toggleFavorite(favorites, id) {
+  if (favorites.includes(id)) {
+    return favorites.filter((favorite) => favorite !== id);
+  }
+  return [...favorites, id];
+}
+
+export function favoritesLabel(count) {
+  if (count === 0) return 'Aucun favori';
+  if (count === 1) return '1 favori';
+  return `${count} favoris`;
+}

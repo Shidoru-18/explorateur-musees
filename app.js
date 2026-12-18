@@ -1,10 +1,8 @@
 // Project #1 — the display: it reads and writes the page. Checked in the browser, not by the tests.
 // The two import lines are already written: they bring the data and the functions of logic.js
 // (modules are explained in week 10). Open the page with Live Preview, never with a double click.
-import { museumLabel } from './logic.js';
-import { searchMuseums } from './logic.js'
+import { museumLabel, searchMuseums, resultSummary, toggleFavorite, favoritesLabel } from './logic.js';
 console.log(searchMuseums)
-import { resultSummary } from './logic.js'
 // api.js construit l'adresse de la requête
 import { buildMuseumsUrl } from './api.js';
 // loading.js demande les musées à cette adresse
@@ -36,6 +34,7 @@ const list = document.querySelector('#liste');
 const form = document.querySelector('#recherche');
 const field = document.querySelector('#champ-recherche')
 const error = document.querySelector('#erreur-recherche')
+const favoritesSummary = document.querySelector('#favoris');
 
 
 
@@ -72,11 +71,31 @@ for(const museum of entree){
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = museumLabel(museum);
-    //Son texte est la logique : museumLabel
-    item.textContent = museumLabel(museum);
     //Ajouter à la liste
     
-    list.append(button)
+    const favoriteButton = document.createElement('button');
+    favoriteButton.type = 'button';
+    favoriteButton.classList.add('favori');
+
+    favoriteButton.textContent = favorites.includes(museum.Identifiant)
+      ? 'Retirer des favoris'
+      : 'Ajouter aux favoris';
+
+      favoriteButton.addEventListener('click', () => {
+      favorites = toggleFavorite(favorites, museum.Identifiant);
+            // US-7 : le tableau en JSON, rangé sous la clé du projet
+      localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+
+       favoriteButton.textContent = favorites.includes(museum.Identifiant)
+        ? 'Retirer des favoris'
+        : 'Ajouter aux favoris';
+
+        favoritesSummary.textContent = favoritesLabel(favorites.length);
+    });
+
+    item.append(button, favoriteButton);
+    list.append(item);
+  
 }
 //Le timeout ci-dessous de 0 correspond à 0 secondes
 }, 0);
